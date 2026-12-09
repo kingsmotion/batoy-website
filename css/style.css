@@ -53,7 +53,8 @@ nav a {
   transition: color 0.2s ease;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active {          /* .active is added by script.js while you scroll */
   color: #4d86ff;
 }
 
@@ -130,6 +131,29 @@ h2::after {
   opacity: 0.85;
 }
 
+/* NEW: see-through button, used for "View More Videos" */
+.btn-outline {
+  background: transparent;
+  border-color: #4d86ff;
+  color: #4d86ff;
+  box-shadow: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-outline:hover {
+  background: #4d86ff;
+  color: #000;
+  opacity: 1;
+}
+
+/* NEW: white button, used on the blue contact box */
+.btn-light {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ac);
+  box-shadow: none;
+}
+
 .rec {
   display: inline-flex;
   align-items: center;
@@ -148,6 +172,11 @@ h2::after {
   height: 8px;
   border-radius: 50%;
   background: #ff3333;
+  animation: blink 1.2s infinite;   /* NEW: the red dot blinks like a camera */
+}
+
+@keyframes blink {
+  50% { opacity: 0.2; }
 }
 
 
@@ -182,6 +211,7 @@ h2::after {
   border-radius: 8px;
   display: block;
   margin-bottom: 12px;
+  aspect-ratio: 16 / 9;   /* NEW: all videos are the same size */
 }
 
 .video-card-wrapper b {
@@ -192,6 +222,43 @@ h2::after {
 .video-card-wrapper p {
   font-size: 14px;
   margin-top: 4px;
+}
+
+/* NEW: centers the "View More Videos" button */
+.view-more {
+  text-align: center;
+  margin-top: 36px;
+}
+
+
+/* ===== NEW: SERVICE CARDS WITH IMAGES ===== */
+.service-card {
+  padding: 0;               /* image touches the card edges */
+  overflow: hidden;         /* keeps image inside the rounded corners */
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: #4d86ff;
+}
+
+.service-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;    /* every image gets the same shape */
+  object-fit: cover;        /* crops instead of stretching */
+}
+
+.service-card b {
+  display: block;
+  font-size: 18px;
+  padding: 18px 20px 0;
+}
+
+.service-card p {
+  padding: 0 20px 20px;
+  margin: 6px 0 0;
 }
 
 
@@ -237,12 +304,144 @@ h2::after {
   background: rgba(255, 255, 255, .3);
 }
 
-#contact a {
+#contact .contact-email {
   color: #fff;
   text-decoration: none;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: bold;
 }
+
+.contact-info {
+  color: #dbe6ff;
+}
+
+.contact-or {
+  margin: 32px 0 0;
+  font-size: 13px;
+  color: #dbe6ff;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+
+
+/* ===== NEW: CONTACT FORM ===== */
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* 2 columns: Name | Email */
+  gap: 16px;
+  max-width: 640px;
+  margin: 32px auto 0;
+  text-align: left;
+}
+
+.form-full {
+  grid-column: 1 / -1;              /* stretch across both columns */
+}
+
+.form-row label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #dbe6ff;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 15px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.form-row input::placeholder,
+.form-row textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.form-row select option {
+  color: #000;                      /* readable dropdown list */
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: #fff;
+}
+
+/* red border, added by script.js when a field is wrong */
+.form-row .invalid {
+  border-color: #ff8080;
+}
+
+.form-row textarea {
+  resize: vertical;
+}
+
+.form-status {
+  margin: 0;
+  min-height: 1.6em;
+  font-size: 14px;
+}
+
+.form-status.error   { color: #ffb3b3; }
+.form-status.success { color: #b8ffcc; }
+
+
+/* ===== NEW: VIDEOS PAGE ===== */
+.back-link {
+  display: inline-block;
+  color: var(--mut);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.back-link:hover {
+  color: #4d86ff;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.filter-btn {
+  font: inherit;
+  font-size: 13px;
+  color: var(--mut);
+  background: transparent;
+  border: 1px solid var(--ln);
+  border-radius: 99px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.filter-btn:hover {
+  color: #fff;
+  border-color: #4d86ff;
+}
+
+.filter-btn.active {
+  color: #fff;
+  background: var(--ac);
+  border-color: var(--ac);
+}
+
+.empty-msg {
+  text-align: center;
+  margin-top: 40px;
+}
+
 
 footer {
   padding: 40px 5vw;
@@ -250,4 +449,35 @@ footer {
   color: var(--mut);
   font-size: 13px;
   border-top: 1px solid var(--ln);
+}
+
+
+/* ===== NEW: PHONE / SMALL SCREEN LAYOUT ===== */
+@media (max-width: 760px) {
+  nav {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  nav a {
+    margin: 0 8px;
+  }
+
+  .hero-header {
+    grid-template-columns: 1fr;   /* stack text and photo */
+    padding-top: 60px;
+    gap: 32px;
+  }
+
+  .ph {
+    margin: 0 auto;
+  }
+
+  #contact {
+    padding: 48px 20px;
+  }
+
+  .contact-form {
+    grid-template-columns: 1fr;   /* one column on phones */
+  }
 }

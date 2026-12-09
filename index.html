@@ -11,11 +11,11 @@
 
     <nav>
         <b>King's Motion</b>
-        <div>
+        <div class="nav-links">
             <a href="#hero">Home</a>
+            <a href="#about">About</a>
             <a href="#work">Portfolio</a>
             <a href="#services">Services</a>
-            <a href="#about">About</a>
             <a href="#contact">Contact</a>
         </div>
     </nav>
@@ -28,6 +28,8 @@
                 <div class="rec"><i></i>REC</div>
                 <h1>Elevate Your E-Commerce Brand with Engaging Video Content</h1>
                 <p class="mut">Helping small and medium-sized e-commerce businesses create high-converting product videos, ads, and short-form content to drive leads, inquiries, and sales.</p>
+                <a href="https://drive.google.com/file/d/1qNHQXc8BMik7US1Jlj7J4ki5ff49HOgl/view?usp=drive_link" target="_blank" class="btn" style="margin-top: 20px;">View Resume</a>
+                <a href="https://drive.google.com/file/d/1pqZUKVkDWpsvE7rpRSiIJTXGCO_cslw1/view?usp=drive_link" target="_blank" class="btn" style="margin-top: 20px;">View Package</a>
                 <a href="#contact" class="btn" style="margin-top: 20px;">Work With Me</a>
             </div>
             <div>
@@ -47,61 +49,70 @@
         <section id="work">
             <h2>Sample Videos</h2>
             <p class="mut">Explore our sample product videos, advertisements, and promotional edits.</p>
-            
+
             <div class="grid">
-               
+
                 <div class="card video-card-wrapper">
-                    <video controls width="100%">
+                    <video controls preload="metadata" width="100%">
                         <source src="videos/sample-motion-graphics-1.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                     <b>Claude Explainer Video</b>
                     <p class="mut">AI Ad Video Sample.</p>
                 </div>
-            </div>
 
-            <div class="grid">
-            
                 <div class="card video-card-wrapper">
-                    <video controls width="100%">
+                    <video controls preload="metadata" width="100%">
                         <source src="videos/sample-motion-graphics-2.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                     <b>Advocacy Art</b>
                     <p class="mut">Promotional video for drug awareness.</p>
                 </div>
-            </div>     
-            
-            <div class="grid">
 
                 <div class="card video-card-wrapper">
-                    <video controls width="100%">
+                    <video controls preload="metadata" width="100%">
                         <source src="videos/sample-motion-graphics-3.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                     <b>Agency Showreel</b>
                     <p class="mut">Agency Video Introduction and Showreel.</p>
                 </div>
+
+                <div class="card video-card-wrapper">
+                    <video controls preload="metadata" width="100%">
+                        <source src="videos/sample-motion-graphics-4.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <b>Cent Motion Showreel</b>
+                    <p class="mut">Agency Video Introduction and Showreel.</p>
+                </div>
+
             </div>
 
-            <p class="mut" style="margin-top: 20px;">No other videos yet.</p>
+            <div class="view-more">
+                <a href="https://drive.google.com/drive/folders/1tuApuWPO4YL2GPG14iBEscskvZ3il-bW?usp=drive_link" target="_blank" class="btn btn-outline">View More Videos →</a>
+            </div>
         </section>
 
 
         <section id="services">
             <h2>Services</h2>
             <div class="grid">
-                <div class="card">
+                <div class="card service-card">
+                    <img src="images/services-motion.jpg" alt="Motion graphics animation on an editing timeline">
                     <b>Motion Graphics</b>
-                    <p class="mut">Displays sample product videos, advertisements, and promotional edits.</p>
+                    <p class="mut">Motion designs for company launch, AI launch and also Explainer Videos.</p>
                 </div>
-                <div class="card">
-                    <b>Client Wins & Results</b>
-                    <p class="mut">Showcasing client growth in monthly sales, inquiries, and overall engagement.</p>
+                <div class="card service-card">
+                    <img src="images/Real Estate.jpg" alt="Modern luxury house used in a real estate promotional video">
+                    <b>Real Estate Promotions</b>
+                    <p class="mut">Showcasing real estate videos in an engaging way to capture possible buyers' attention using beauty and luxury.</p>
                 </div>
-                <div class="card">
-                    <b>Content Specialization</b>
-                    <p class="mut">Tailored editing for social media platforms and digital storefronts.</p>
+                <div class="card service-card">
+                    <img src="images/E-commerce.jpg" alt="Product being filmed for an e-commerce video ad">
+                    <b>E-commerce Videos</b>
+                    <p class="mut">Promoting products in an engaging and fun way to attract customers.</p>
                 </div>
             </div>
         </section>
@@ -110,8 +121,42 @@
         <section id="contact">
             <h2>Contact Us</h2>
             <p>Ready to scale your e-commerce business with professional video content? Get in touch today.</p>
-            <p style="margin-top: 20px;"><a href="mailto:batoykingjames54@gmail.com">batoykingjames54@gmail.com</a></p>
-            <p class="mut">+63 955-769-2116 · Maramag, Bukidnon, Philippines</p>
+
+            <form id="contact-form" class="contact-form" novalidate>
+                <div class="form-row">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name">
+                </div>
+
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com">
+                </div>
+
+                <div class="form-row form-full">
+                    <label for="service">Service needed</label>
+                    <select id="service" name="service">
+                        <option value="">Choose a service</option>
+                        <option>Motion Graphics</option>
+                        <option>Real Estate Promotions</option>
+                        <option>E-commerce Videos</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-row form-full">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..."></textarea>
+                </div>
+
+                <p id="form-status" class="form-status form-full" aria-live="polite"></p>
+
+                <button type="submit" class="btn btn-light form-full">Send Message</button>
+            </form>
+
+            <p class="contact-or">or email me directly</p>
+            <p><a class="contact-email" href="mailto:batoykingjames54@gmail.com">batoykingjames54@gmail.com</a></p>
+            <p class="contact-info">+63 955-769-2116 · Maramag, Bukidnon, Philippines</p>
         </section>
 
     </main>
@@ -119,8 +164,9 @@
 
     <footer>
         <p>Contact details: batoykingjames54@gmail.com | Developed by King James Batoy</p>
-        <p>&copy; 2026 King James Batoy (King's Motion). All rights reserved.</p>
+        <p>&copy; <span id="year">2026</span> King James Batoy (King's Motion). All rights reserved.</p>
     </footer>
 
+    <script src="js/script.js"></script>
 </body>
 </html>
